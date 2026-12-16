@@ -88,10 +88,10 @@ describe('article server', () => {
     assert.equal((await beforePay.json()).identityKey, 'not-initialized')
 
     const prices: Record<string, string> = {
-      'agentpay-hackathon': '150',
-      'chronicle-activates': '100',
-      'runar-playground': '75',
-      'tetheral-reserve-bank': '200'
+      'agentpay-hackathon': '80000',
+      'chronicle-activates': '80000',
+      'runar-playground': '80000',
+      'tetheral-reserve-bank': '80000'
     }
     for (const [slug, price] of Object.entries(prices)) {
       const response = await fetch(`${url}/articles/${slug}`)
@@ -105,7 +105,7 @@ describe('article server', () => {
     assert.equal(html.includes('THE BRC REPOSITORY'), false)
     const column = await fetch(`${url}/articles/brc-week-1chickennugget`)
     assert.equal(column.status, 402)
-    assert.equal(column.headers.get('x-bsv-sats'), '150')
+    assert.equal(column.headers.get('x-bsv-sats'), '80000')
     assert.equal(await column.text(), '')
     const header = await fetch(`${url}/images/brc-week-1chickennugget.jpg`)
     assert.equal(header.status, 200)

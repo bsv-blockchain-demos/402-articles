@@ -3,10 +3,10 @@ title: 'Wallets Told Their Entire Personality Must Now Fit in 30 Bytes, Includin
 excerpt: 'BRC-263 gives every wallet a 12-byte name, an 8-byte version and a squiggle. BRC-212 is survived by its flags.'
 author: Deigan Cullenskink
 date: '2026-12-01'
-price: 130
+price: 80000
 image: /images/brc-263-thirty-bytes-max.jpg
 ---
-<p class="lead">THE STANDARDS REPOSITORY &mdash; At 9:29 AM Central on Tuesday, November 24, the BSV standards repository merged exactly one pull request. <a href="https://github.com/bsv-blockchain/BRCs/pull/390">Pull request #390</a>, "Add BRC-263: Wallet Version Strings with Capability Flags," changed five files, adding 264 lines and removing none. Nothing has merged since. TNT has priced the week at 130 satoshis, a number that fits comfortably inside any reasonable byte budget.</p>
+<p class="lead">THE STANDARDS REPOSITORY &mdash; At 9:29 AM Central on Tuesday, November 24, the BSV standards repository merged exactly one pull request. <a href="https://github.com/bsv-blockchain/BRCs/pull/390">Pull request #390</a>, "Add BRC-263: Wallet Version Strings with Capability Flags," changed five files, adding 264 lines and removing none. Nothing has merged since. TNT has priced the week at 80,000 satoshis, a number that fits comfortably inside any reasonable byte budget.</p>
 
 <h2>The Thirty-Byte Problem</h2>
 <p><a href="https://brc.dev/100">BRC-100</a> gives the wallet method <code>getVersion</code> a result of type <code>VersionString7To30Characters</code>: a <code>[vendor]-[major].[minor].[patch]</code> string between 7 and 30 characters long. According to <a href="https://brc.dev/263">BRC-263</a>, SDKs and wallets in the field enforce that bound in result validation and in the binary wire transceiver. The type name, TNT notes, was always a hint.</p>

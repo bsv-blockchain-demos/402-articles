@@ -3,10 +3,10 @@ title: 'Standards Body Raises Recommended Minimum Fee Five-Hundredfold After Dis
 excerpt: 'Also: the client now pays before it gets anything, the BEEF is no longer hashed, and the routes have stopped saying their own name.'
 author: Deigan Cullenskink
 date: '2026-10-27'
-price: 150
+price: 80000
 image: /images/brc-178-fifth-place-gets-paid.jpg
 ---
-<p class="lead">THE STANDARDS REPOSITORY &mdash; At 3:59 PM Central on Monday, after a weekend in which it merged thirteen pull requests in under four minutes and then nothing at all, the BSV standards repository merged exactly one more. <a href="https://github.com/bsv-blockchain/BRCs/pull/358">Pull request #358</a> amends <a href="https://brc.dev/178">BRC-178</a>, "Race-Settled Collection Markets for Overlay Lookups and Message Boxes," to "align with the reference implementation and add test vectors." In other words, someone built the thing, and the thing pushed back. TNT has read all 91 added lines and 28 removed ones so its readers don't have to, which, at 150 satoshis, it considers a bargain.</p>
+<p class="lead">THE STANDARDS REPOSITORY &mdash; At 3:59 PM Central on Monday, after a weekend in which it merged thirteen pull requests in under four minutes and then nothing at all, the BSV standards repository merged exactly one more. <a href="https://github.com/bsv-blockchain/BRCs/pull/358">Pull request #358</a> amends <a href="https://brc.dev/178">BRC-178</a>, "Race-Settled Collection Markets for Overlay Lookups and Message Boxes," to "align with the reference implementation and add test vectors." In other words, someone built the thing, and the thing pushed back. TNT has read all 91 added lines and 28 removed ones so its readers don't have to, which, at 80,000 satoshis, it considers a bargain.</p>
 
 <h2>A Market Where Everybody Races and the Customer Holds the Stopwatch</h2>
 <p>For readers who missed the original, BRC-178 lets many independent overlay hosts and message box servers compete to answer the same query. The client broadcasts an authenticated request, and each host replies with a signed attestation of the SHA-256 hash of the answer. The client then ranks the hosts by when their replies actually arrived, on the client's own clock. Nobody is paid unless at least <code>t</code> distinct host identity keys (default 3) attest the same hash. The fee is then split across the fastest <code>K</code> (default 5) using square-root weights, <code>sqrt(k - i + 1)</code>, so that first place earns more than fifth but fifth still earns something. That, at least, was the theory.</p>

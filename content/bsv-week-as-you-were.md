@@ -3,7 +3,7 @@ title: 'Quantum Computer Finds Theoretical Crack in the World''s Shiny New Crypt
 excerpt: 'Also: the standards repository merged nothing, CoinMarketCap''s robot still remembers 2018, and the ghost town now publishes a weather report.'
 author: Deigan Cullenskink
 date: '2026-12-08'
-price: 140
+price: 80000
 image: /images/bsv-week-as-you-were.jpg
 ---
 <p class="lead">THE TIMELINE &mdash; The BSV standards repository last merged a pull request at 9:29 AM Central on Tuesday, November 24, and has merged nothing in the two weeks since. Seventeen pull requests remain open. TNT checked several times and found, again, that checking does not cause merging. Under its standing policy for quiet weeks, it has turned instead to X, where the BSV community spent the week defending itself against quantum computers, a website's robot, and the weather.</p>

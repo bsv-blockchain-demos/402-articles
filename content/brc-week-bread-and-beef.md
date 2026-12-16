@@ -3,7 +3,7 @@ title: 'Standards Body Merges Fifteen Pull Requests in Ten Minutes, Adds Twelve 
 excerpt: 'Also: the menu now has BREAD, the Connect button has 1,206 lines of rules, and the word "sovereign" needs a footnote.'
 author: Deigan Cullenskink
 date: '2026-11-03'
-price: 175
+price: 80000
 image: /images/brc-week-bread-and-beef.jpg
 ---
 <p class="lead">THE STANDARDS REPOSITORY &mdash; Between 12:48 and 12:58 PM Central last Thursday, the BSV standards repository merged fifteen pull requests, roughly one every forty seconds, a pace TNT has previously seen only at buffets. Counting a pair on Tuesday and a pair on Saturday, nineteen pull requests landed after last week's column, adding twelve brand-new BRC documents and amending several old ones. On Monday, a neighbouring account announced <a href="https://x.com/ProjectBabbage/status/2117403408961573040">an interop lab</a> to test whether any of it works together, and separately posted the complete text <a href="https://x.com/ProjectBabbage/status/2117324700313632881">"We need QA"</a>. TNT has read the new documents so its readers don't have to. One of them is 1,206 lines long. It is about a button.</p>
