@@ -51,6 +51,6 @@ image: /images/g4.png
 
 <h2>Community Response</h2>
 <p>The BSV Slack erupted with enthusiasm. Seven members added a rocket emoji to Monney's post. @iworshipcraig_SV wrote: "This is the most important protocol upgrade since the last one. Satoshi's vision is finally finally finally restored." Another member asked when Chronicle would lead to increased adoption. He was asked to leave the channel.</p>
-<p>Calvin Ayre tweeted: "Chronicle proves BSV is the real Bitcoin. The original protocol is back. Set in stone. Again. Buy BSV."</p>
-<p>Dr. Rev. Craig Wright Esq PhD CPA etc issued a statement claiming he had personally designed the Chronicle upgrade "in 2008, before Conyer was born," and that the OTDA was "always part of the plan, which I can prove but won't."</p>
+<p>Calbon Ær tweeted: "Chronicle proves BSV is the real Bitcoin. The original protocol is back. Set in stone. Again. Buy BSV."</p>
+<p>Dr. Rev. Creg Roight Esq PhD CPA etc issued a statement claiming he had personally designed the Chronicle upgrade "in 2008, before Conyer was born," and that the OTDA was "always part of the plan, which I can prove but won't."</p>
 <p>At press time, Monney was reportedly celebrating with other BSV community members at a gathering described as "intimate" by attendees and "sparsely attended" by the venue staff. The protocol is now, once again, set in stone. This time they mean it.</p>
