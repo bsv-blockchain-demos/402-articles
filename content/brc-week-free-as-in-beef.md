@@ -3,10 +3,10 @@ title: 'Standards Repository Relicenses Itself Under Apache 2.0, Files a PATENTS
 excerpt: 'The BRCs are now free as in beer, BEEF and BREAD. Nobody has been sued yet, which the paper is told is the point.'
 author: Deigan Cullenskink
 date: '2026-11-17'
-price: 150
+price: 80000
 image: /images/brc-week-free-as-in-beef.jpg
 ---
-<p class="lead">THE STANDARDS REPOSITORY &mdash; In the space of 28 hours last week, the BSV standards repository changed its license, added a NOTICE, added a PATENTS file and put one of its own Merkle proofs on a diet. Three pull requests merged between 12:10 PM Central on Tuesday, November 10, and 4:03 PM Central on Wednesday, November 11. None of them created a new BRC. TNT has priced the week at 150 satoshis, a figure the new license does not regulate.</p>
+<p class="lead">THE STANDARDS REPOSITORY &mdash; In the space of 28 hours last week, the BSV standards repository changed its license, added a NOTICE, added a PATENTS file and put one of its own Merkle proofs on a diet. Three pull requests merged between 12:10 PM Central on Tuesday, November 10, and 4:03 PM Central on Wednesday, November 11. None of them created a new BRC. TNT has priced the week at 80,000 satoshis, a figure the new license does not regulate.</p>
 
 <h2>The Repository Gets a License of Its Own</h2>
 <p><a href="https://github.com/bsv-blockchain/BRCs/pull/379">Pull request #379</a>, "Relicense under Apache License 2.0," touched 32 files and changed, by its own account, nothing else. It adds a <code>LICENSE</code> file containing the exact text of the Apache License, Version 2.0. TNT downloaded the official copy from apache.org and compared the two. They are identical, down to the last blank line.</p>

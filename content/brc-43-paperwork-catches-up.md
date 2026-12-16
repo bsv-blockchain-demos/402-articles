@@ -3,10 +3,10 @@ title: 'Standards Body Cuts Maximum Key ID Length by 233 Bytes, Raises Protocol 
 excerpt: 'The spec now says what the code was already doing. The code has been informed and is taking it well.'
 author: Deigan Cullenskink
 date: '2026-11-10'
-price: 125
+price: 80000
 image: /images/brc-43-paperwork-catches-up.jpg
 ---
-<p class="lead">THE STANDARDS REPOSITORY &mdash; At 10:24 AM Central on Tuesday, a full week before this edition went to press, the BSV standards repository merged its one and only change of the week. <a href="https://github.com/bsv-blockchain/BRCs/pull/373">Pull request #373</a> amends <a href="https://brc.dev/43">BRC-43</a>, "Security Levels, Protocol IDs, Key IDs and Counterparties," in 12 added lines and 7 removed ones. Its description ends with the most reassuring sentence in standards writing: "No behaviour change: the text documents what deployed implementations already do." TNT has spent seven days with this sentence and 125 satoshis' worth of follow-up questions.</p>
+<p class="lead">THE STANDARDS REPOSITORY &mdash; At 10:24 AM Central on Tuesday, a full week before this edition went to press, the BSV standards repository merged its one and only change of the week. <a href="https://github.com/bsv-blockchain/BRCs/pull/373">Pull request #373</a> amends <a href="https://brc.dev/43">BRC-43</a>, "Security Levels, Protocol IDs, Key IDs and Counterparties," in 12 added lines and 7 removed ones. Its description ends with the most reassuring sentence in standards writing: "No behaviour change: the text documents what deployed implementations already do." TNT has spent seven days with this sentence and 80,000 satoshis' worth of follow-up questions.</p>
 
 <h2>A Refresher, for the Three Readers Who Need One</h2>
 <p>BRC-43 defines the invoice numbers that feed <a href="https://brc.dev/42">BRC-42</a> key derivation. An invoice number has three parts joined by hyphens: <code>&lt;securityLevel&gt;-&lt;protocolID&gt;-&lt;keyID&gt;</code>. Security level 0 needs no permission. Level 1 makes the user grant an application a protocol once, for every counterparty. Level 2 makes them grant it again for each new counterparty. The standard's own first example turns a protocol called <code>Hello World</code> and a key ID of <code>1</code> into <code>0-hello world-1</code>, which is the closest the BSV ecosystem has come to small talk.</p>

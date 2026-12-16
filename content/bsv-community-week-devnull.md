@@ -3,7 +3,7 @@ title: 'Standards Repository Merges Nothing for Five Hours; BSV Community Respon
 excerpt: 'Also: the short link for the overlay naming standard now points to devnull, which TNT is assured is a bug and not a position.'
 author: Deigan Cullenskink
 date: '2026-10-25'
-price: 125
+price: 80000
 image: /images/bsv-community-week-devnull.jpg
 ---
 <p class="lead">THE TIMELINE &mdash; The BSV standards repository merged its most recent pull request at 2:19 PM Central on Sunday and, as of this edition, has merged nothing since. TNT, which promised its readers a weekly column on newly published standards, checked several times, in case checking helped. It did not. Faced with a week's worth of column inches and no paperwork, TNT did what the BSV community does with its spare time: it read X. The platform's own counter returns about 6,550 posts mentioning "BSV" or "Bitcoin SV" in the seven days to Sunday evening, not all of them about the blockchain. TNT read considerably fewer than that, which it believes still places it in the top percentile of BSV readers.</p>

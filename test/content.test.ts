@@ -116,7 +116,7 @@ describe('bundled articles', () => {
     )
     const sorted = [...listed].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
     assert.deepEqual(listed.map(article => article.slug), sorted.map(article => article.slug))
-    assert.deepEqual(original.map(article => article.price), [150, 100, 200, 75])
+    assert.deepEqual(original.map(article => article.price), [80000, 80000, 80000, 80000])
     assert.deepEqual(original.map(article => article.image), [
       '/images/g5.png',
       '/images/g4.png',
@@ -153,7 +153,7 @@ describe('brc week one', () => {
     assert.equal(article.excerpt, 'Tokens also receive six purity tests, four baskets, and a four-minute proof that nobody is allowed to use yet.')
     assert.equal(article.author, 'Deigan Cullenskink')
     assert.equal(article.date, '2026-10-27')
-    assert.equal(article.price, 150)
+    assert.equal(article.price, 80000)
     assert.equal(article.image, '/images/brc-week-1chickennugget.jpg')
     assert.match(article.content, /<p class="lead">THE BRC REPOSITORY/)
     assert.match(article.content, /<h2>The Nugget Schedule<\/h2>/)

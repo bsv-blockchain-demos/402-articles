@@ -3,7 +3,7 @@ title: 'Standards Body Merges 21 Proposals in a Week, Including Proposal to Make
 excerpt: 'Tokens also receive six purity tests, four baskets, and a four-minute proof that nobody is allowed to use yet.'
 author: Deigan Cullenskink
 date: '2026-10-27'
-price: 150
+price: 80000
 image: /images/brc-week-1chickennugget.jpg
 ---
 <p class="lead">THE BRC REPOSITORY &mdash; It has been, by BSV standards, a blockbuster month for publicity. A payment sent from a handheld radio with no internet was celebrated across Bitcoin X as <a href="https://x.com/pete_rizzo_/status/2111541505965867446">Bitcoin</a>, to some 337,000 views, until one news account posted an <a href="https://x.com/LightningNewsX/status/2113256491440292221">"IMPORTANT UPDATE"</a>: the video "shows a Bitcoin SV transaction not Bitcoin (BTC). Don't fall for scams." The correction drew more than three times as many replies as the original story. TNT believes this is the first time BSV has been mistaken for Bitcoin by the people who say it isn't, and thanks everyone involved. Back in the paperwork, the BSV standards repository merged twenty-one pull requests in the seven days to Sunday, thirteen of them in under five minutes on the afternoon of the 25th. TNT has read all of them, which makes TNT one of the few parties in the ecosystem able to say so. They cover what a token is, which tokens are more of a token than others, what a wallet should say when it does not know whether your money left, and a proposal under which free blockchain lookups would one day be reserved for addresses beginning "1ChickenNugget." TNT wishes to stress that the last one is not a joke. TNT checked twice.</p>

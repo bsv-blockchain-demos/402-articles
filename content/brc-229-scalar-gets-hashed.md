@@ -3,10 +3,10 @@ title: 'Wallet Standard for Playing Poker Without Showing Your Cards Discovers I
 excerpt: 'The scalar is now nonzero, hashed and humble. The wallet has stopped telling strangers its secrets, including the ones it keeps with itself.'
 author: Deigan Cullenskink
 date: '2026-11-24'
-price: 150
+price: 80000
 image: /images/brc-229-scalar-gets-hashed.jpg
 ---
-<p class="lead">THE STANDARDS REPOSITORY &mdash; At 5:18 PM Central on Friday, November 20, the BSV standards repository merged exactly one pull request. <a href="https://github.com/bsv-blockchain/BRCs/pull/388">Pull request #388</a>, "Amend BRC-229 scalar derivation for ECPM security fix," changed one file, adding 46 lines and removing 17. Its commit is titled "docs(brc-229): specify nonzero hashed scalar and self disclosure." No new BRCs arrived. TNT has priced the week at 150 satoshis, a figure that is nonzero and, the paper confirms, not linear in anything.</p>
+<p class="lead">THE STANDARDS REPOSITORY &mdash; At 5:18 PM Central on Friday, November 20, the BSV standards repository merged exactly one pull request. <a href="https://github.com/bsv-blockchain/BRCs/pull/388">Pull request #388</a>, "Amend BRC-229 scalar derivation for ECPM security fix," changed one file, adding 46 lines and removing 17. Its commit is titled "docs(brc-229): specify nonzero hashed scalar and self disclosure." No new BRCs arrived. TNT has priced the week at 80,000 satoshis, a figure that is nonzero and, the paper confirms, not linear in anything.</p>
 
 <h2>A Standard for Poker Night</h2>
 <p><a href="https://brc.dev/229">BRC-229</a>, "Wallet-Native Elliptic Curve Point Multiplication as a BRC-98 Module," first merged on August 31. It defines <code>ecpm</code>, a <a href="https://brc.dev/98">BRC-98</a> permission-module scheme that lets a wallet apply a secret, wallet-derived secp256k1 scalar to "an arbitrary caller-supplied curve point," or remove it again with the modular inverse. The point is commutative masking: <code>a&middot;(b&middot;P) = b&middot;(a&middot;P)</code>. The standard's own example is Barnett-Smart mental poker, where every player masks the deck and later unmasks it in any order, and the app must never learn the scalar.</p>

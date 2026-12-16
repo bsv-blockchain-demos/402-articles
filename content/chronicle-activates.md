@@ -7,7 +7,7 @@ excerpt: >-
   nobody asked for.
 author: Deigan Cullenskink
 date: '2026-04-07'
-price: 100
+price: 80000
 image: /images/g4.png
 ---
 <p class="lead">ZUG, SWITZERLAND &mdash; Conyer Monney, BSV Association representative and self-described day-one BSV supporter, has announced that the "Chronicle" upgrade will activate on April 7th, restoring the "original Bitcoin protocol" by re-enabling several opcodes that were disabled years ago because they were dangerous and that are being re-enabled now because they are, apparently, no longer dangerous. TNT can confirm that no one has satisfactorily explained what changed.</p>

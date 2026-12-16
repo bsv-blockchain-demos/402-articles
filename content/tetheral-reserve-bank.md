@@ -5,7 +5,7 @@ title: >-
 excerpt: 'Bitcoin Historian uncovers what everyone already knew, adds footnotes.'
 author: Deigan Cullenskink
 date: '2026-03-25'
-price: 200
+price: 80000
 image: /images/g3.png
 ---
 <p class="lead">FLORIDA &mdash; CoinGeek Chief Bitcoin Historian, GorillaPool founder, bOpen founder, Open Protocol Labs founder, podcast host, BJJ black belt, and self-described "world's foremost Bitcoin Historian" Wurt Kuckhurt Jr has published a 9,000-word investigative article revealing that Tether, the company that has been publicly accused of fraud since 2017, is in fact fraudulent. TNT can confirm that this is the longest "I told you so" in the history of cryptocurrency journalism, despite the fact that Wurt did not, at any point, previously tell anyone so.</p>

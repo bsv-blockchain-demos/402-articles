@@ -3,7 +3,7 @@ title: 'Saðði Releases IDE That Supports 8 Languages, Used by 8 People'
 excerpt: 'Groundbreaking developer tool achieves perfect 1:1 language-to-user ratio.'
 author: Deigan Cullenskink
 date: '2026-03-14'
-price: 75
+price: 80000
 image: /images/g2.png
 ---
 <p class="lead">REYKJAVIK &mdash; Saðði Prospersnone, the mass-producing developer behind the Run&aacute;r smart contract compiler, has released an online playground at runar.run that lets developers write Bitcoin smart contracts in eight different programming languages entirely in the browser. TNT can exclusively report that one developer has tried it in each language, bringing the total user base to what sources describe as "a statistically significant sample of the BSV developer community."</p>
