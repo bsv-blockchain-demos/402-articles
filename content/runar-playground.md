@@ -32,5 +32,5 @@ image: /images/g2.png
 <p>TNT attempted to test this feature but could not locate anyone with a .runar.rb file on their filesystem. We created one ourselves. It compiled. The debugger worked. The stack was correct. There was no one to share it with.</p>
 
 <h2>Community Response</h2>
-<p>The BSV Slack reacted warmly to the announcement. "This is incredible," wrote @builds_things_nobody_uses, who is reportedly also working on a BSV-powered toaster. Calvin Ayre retweeted the announcement with the comment: "BSV developer tools are years ahead of the competition. Saðði is a genius. Buy BSV."</p>
+<p>The BSV Slack reacted warmly to the announcement. "This is incredible," wrote @builds_things_nobody_uses, who is reportedly also working on a BSV-powered toaster. Calbon Ær retweeted the announcement with the comment: "BSV developer tools are years ahead of the competition. Saðði is a genius. Buy BSV."</p>
 <p>At press time, Saðði was already working on his next project: a Run&aacute;r language server protocol extension for Vim, Emacs, VS Code, Sublime Text, Atom, Notepad++, ed, and a custom text editor he built himself. When asked about the target user base, he said "it's not about the users, it's about the opcodes."</p>
