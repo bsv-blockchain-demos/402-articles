@@ -153,6 +153,7 @@ export async function startArc(delayMs: number): Promise<ArcDouble> {
     })
   })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', () => resolve()))
+  server.unref()
   const address = server.address() as AddressInfo
   return {
     url: `http://127.0.0.1:${address.port}`,
@@ -163,6 +164,7 @@ export async function startArc(delayMs: number): Promise<ArcDouble> {
       mode = next
     },
     close() {
+      if (!server.listening) return Promise.resolve()
       return new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
     }
   }
