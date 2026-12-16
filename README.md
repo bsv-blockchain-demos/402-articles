@@ -2,7 +2,7 @@
 
 A demonstration publication that charges BSV micropayments for individual parody articles through HTTP `402 Payment Required` responses. It uses Express, TypeScript and `@bsv/402-pay`.
 
-The free index lists articles and their prices. Payment handling is applied to article routes and uses one server-held wallet to receive and internalise payments.
+The homepage explains how to pay with a BSV wallet and the BSV 402 Payments extension, or with the BSV Browser app on a phone. `GET /articles` is the free index of every story and its price. Payment handling is applied to article routes and uses one server-held wallet to receive and internalise payments.
 
 ## Requirements
 
@@ -68,7 +68,7 @@ After the commit is on the branch named by `CONTENT_BRANCH` (usually `main`), wa
 curl -X POST -H "Authorization: Bearer $CONTENT_REFRESH_TOKEN" https://now.bsvblockchain.tech/content/refresh
 ```
 
-`GET /` lists the new article. `GET /articles/<slug>` returns `402` with `x-bsv-sats` set to the front-matter `price`. Removing the file unpublishes it on the next successful refresh. If the remote directory has no articles, or none of them parse, the server keeps the last good set.
+The homepage links the newest stories, and `GET /articles` lists every article. `GET /articles/<slug>` returns `402` with `x-bsv-sats` set to the front-matter `price`. Removing the file unpublishes it on the next successful refresh. If the remote directory has no articles, or none of them parse, the server keeps the last good set.
 
 For a local preview before pushing, set `CONTENT_SOURCE=local`. The process re-reads `content/` on the poll interval and on the refresh route.
 
@@ -103,7 +103,8 @@ The workflow can merge only when Actions is allowed to write.
 
 | Route | Behaviour |
 | --- | --- |
-| `GET /` | Free article index. |
+| `GET /` | Free onboarding page, plus the latest articles. The primary installer follows the `User-Agent` header. |
+| `GET /articles` | Free index of every article and its price. |
 | `GET /articles/:slug` | `402` with the Markdown price, then the article after payment. Unknown slugs are `404` and are not priced. |
 | `GET /images/:name` | Article image from the current content set. |
 | `GET /.well-known/bsv-identity` | Server identity after the wallet has been used, otherwise `not-initialized`. |

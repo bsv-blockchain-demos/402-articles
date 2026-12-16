@@ -74,9 +74,23 @@ describe('article server', () => {
     assert.equal(home.status, 200)
     assert.match(home.headers.get('content-security-policy') ?? '', /script-src 'none'/)
     assert.match(html, /The NOW/)
+    assert.match(html, /Pay per article/)
+    assert.match(html, /Get a BSV wallet/)
+    assert.match(html, /Install the extension/)
+    assert.match(html, /Read an article/)
+    assert.match(html, /BSV Browser/)
+    assert.match(html, /80,000 sats/)
+    assert.match(html, /href="\/articles"/)
+    assert.match(html, /\/articles\/brc-264-quantum-hygiene-seventeen-brcs/)
+    assert.equal(html.includes('/articles/runar-playground'), false)
+    assert.equal(html.includes('<script'), false)
     assert.equal(html.includes('agentic psychosis'), false)
-    assert.match(html, /Judges now reviewing 1.5 million transactions/)
-    const slugs = [...html.matchAll(/\/articles\/([a-z0-9-]+)/g)].map(match => match[1])
+    const index = await fetch(url + '/articles')
+    const indexHtml = await index.text()
+    assert.equal(index.status, 200)
+    assert.match(indexHtml, /The full edition/)
+    assert.match(indexHtml, /Judges now reviewing 1.5 million transactions/)
+    const slugs = [...indexHtml.matchAll(/\/articles\/([a-z0-9-]+)/g)].map(match => match[1])
     const original = [
       'agentpay-hackathon',
       'chronicle-activates',
@@ -101,7 +115,8 @@ describe('article server', () => {
       assert.equal(await response.text(), '')
     }
     assert.ok(slugs.includes('brc-week-1chickennugget'))
-    assert.match(html, /src="\/images\/brc-week-1chickennugget\.jpg"/)
+    assert.match(indexHtml, /src="\/images\/brc-week-1chickennugget\.jpg"/)
+    assert.equal(indexHtml.includes('THE BRC REPOSITORY'), false)
     assert.equal(html.includes('THE BRC REPOSITORY'), false)
     const column = await fetch(`${url}/articles/brc-week-1chickennugget`)
     assert.equal(column.status, 402)
@@ -136,6 +151,66 @@ describe('article server', () => {
     assert.equal(proxy.status, 403)
     const refresh = await fetch(url + '/content/refresh', { method: 'POST' })
     assert.equal(refresh.status, 404)
+  })
+
+  it('marks the installer that matches the User-Agent and still prints the others', async () => {
+    const cases: { ua: string; client: string; primary: string | null }[] = [
+      {
+        ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0',
+        client: 'firefox',
+        primary: 'firefox'
+      },
+      {
+        ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
+        client: 'chromium',
+        primary: 'chrome'
+      },
+      {
+        ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 Edg/128.0.0.0',
+        client: 'chromium',
+        primary: 'chrome'
+      },
+      {
+        ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
+        client: 'ios',
+        primary: 'app-store'
+      },
+      {
+        ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Mobile Safari/537.36',
+        client: 'android',
+        primary: 'play'
+      },
+      {
+        ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
+        client: 'unknown',
+        primary: null
+      }
+    ]
+    for (const item of cases) {
+      const response = await fetch(url + '/', { headers: { 'user-agent': item.ua } })
+      assert.equal(response.status, 200)
+      const html = await response.text()
+      assert.match(html, new RegExp(`data-client="${item.client}"`))
+      assert.match(html, /https:\/\/desktop\.bsvb\.tech/)
+      assert.match(html, /href="\/articles"/)
+      for (const id of ['firefox', 'chrome', 'app-store', 'play']) {
+        const match = html.match(new RegExp(`class="(choice choice-[a-z]+)" data-choice="${id}"`))
+        assert.ok(match, `${item.client} is missing ${id}`)
+        const expected = item.primary === null
+          ? 'choice choice-equal'
+          : item.primary === id ? 'choice choice-primary' : 'choice choice-secondary'
+        assert.equal(match[1], expected, `${item.client} ${id}`)
+      }
+      const primaryAnchor = html.match(/<a class="choice choice-primary"[^>]*>[\s\S]*?<\/a>/)
+      if (item.primary === null) {
+        assert.equal(primaryAnchor, null)
+      } else {
+        assert.ok(primaryAnchor, `${item.client} should have a primary installer`)
+        assert.match(primaryAnchor[0], new RegExp(`data-choice="${item.primary}"`))
+        assert.match(primaryAnchor[0], />Start here</)
+      }
+      assert.equal(/class="phone route-primary"/.test(html), item.client === 'ios' || item.client === 'android')
+    }
   })
 })
 
