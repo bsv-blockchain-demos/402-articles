@@ -113,6 +113,10 @@ The workflow can merge only when Actions is allowed to write.
 
 The payment middleware advertises the price and server identity in `x-bsv-sats` and `x-bsv-server`. The wallet is created once per process, on the first paid request, and reused. A compatible client pays and retries. Paid requests can spend real BSV.
 
+The article is sent once local checks pass. Those checks are the request headers, a fresh timestamp, the satoshi amount, the BRC-29 locking script for this server and sender, `Transaction.verify` on the spending scripts, and `Beef.verify` against a chain tracker cached for the process. Wallet internalization and broadcast run after the response. A response header `x-bsv-payment-trace` lists those stage times. One JSON log line records the same stages and, later, the broadcast result.
+
+Broadcast failure does not unsend an article that was already delivered. A double-spend reported for a sender puts that sender on a 24 hour hold: their later purchases wait for a positive broadcast, and a confirmed double-spend is refused. A broadcast that fails because a provider is unreachable is retried twice, two seconds apart, and does not by itself put the sender on hold. The same transaction id cannot pay for a second response. Wallet-toolbox still abandons a silent broadcaster after its 5 second soft timeout, but that wait is no longer in front of the article.
+
 `/double` builds one funded transaction in the browser and posts the original and a malleated twin at two Teranode propagation URLs. The proxy exists so the browser can reach those nodes. It is disabled until `DOUBLE_PROXY_ALLOW_HOSTS` is set. Hosts must be HTTPS. The server resolves DNS and refuses loopback, private, link-local, and metadata addresses, and it does not follow redirects.
 
 ## Build
