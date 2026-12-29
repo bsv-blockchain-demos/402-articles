@@ -11,6 +11,8 @@ const PRIVATE_KEY = process.env.PRIVATE_KEY!
 export interface ServerWallet {
   wallet: WalletInterface
   identityKey: string
+  keyDeriver?: KeyDeriver
+  services?: Services
 }
 
 let walletInstance: ServerWallet | null = null
@@ -51,5 +53,5 @@ async function initWallet(): Promise<ServerWallet> {
   await storageManager.addWalletStorageProvider(client)
 
   console.log('Wallet initialized. Identity key:', keyDeriver.identityKey)
-  return { wallet, identityKey: keyDeriver.identityKey }
+  return { wallet, identityKey: keyDeriver.identityKey, keyDeriver, services }
 }

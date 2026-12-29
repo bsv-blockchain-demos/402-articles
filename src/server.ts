@@ -15,6 +15,9 @@ import {
 } from './content/index.js'
 import { doublePageHtml } from './double.js'
 import { forwardAllowedPost, parseAllowHosts, ProxyError, ProxyLookup, ProxyRequester } from './proxy.js'
+import type { PaymentEvent } from './middleware/payment.js'
+import type { BroadcastEvent } from './payment/settle.js'
+import type { ChainTracker } from './payment/verify.js'
 import { makeWallet, ServerWallet } from './wallet.js'
 
 const PORT = 3000
@@ -27,6 +30,8 @@ export interface CreateAppOptions {
   proxyLookup?: ProxyLookup
   proxyRequest?: ProxyRequester
   refreshToken?: string
+  chainTracker?: ChainTracker
+  onPaymentEvent?: (event: PaymentEvent | BroadcastEvent) => void
 }
 
 export async function createApp(options: CreateAppOptions = {}) {
@@ -35,13 +40,15 @@ export async function createApp(options: CreateAppOptions = {}) {
   const refreshToken = options.refreshToken ?? process.env.CONTENT_REFRESH_TOKEN?.trim() ?? ''
   const payment = createBsvPaymentMiddleware({
     getArticle: slug => content.getArticle(slug),
-    makeWallet: options.makeWallet
+    makeWallet: options.makeWallet,
+    chainTracker: options.chainTracker,
+    onPaymentEvent: options.onPaymentEvent
   })
 
   const app = express()
   app.disable('x-powered-by')
   app.use(cors({
-    exposedHeaders: ['x-bsv-sats', 'x-bsv-server']
+    exposedHeaders: ['x-bsv-sats', 'x-bsv-server', 'x-bsv-payment-trace']
   }))
   app.use(express.json({ limit: '100kb' }))
 
