@@ -14,6 +14,7 @@ import {
   type Article
 } from './content/index.js'
 import { doublePageHtml } from './double.js'
+import { articleIndexPage, homePage } from './home.js'
 import { forwardAllowedPost, parseAllowHosts, ProxyError, ProxyLookup, ProxyRequester } from './proxy.js'
 import { makeWallet, ServerWallet } from './wallet.js'
 
@@ -45,10 +46,14 @@ export async function createApp(options: CreateAppOptions = {}) {
   }))
   app.use(express.json({ limit: '100kb' }))
 
-  app.get('/', (_req, res) => {
+  app.get('/', (req, res) => {
     pageHeaders(res)
-    const cards = content.getAllArticles().map(article => articleCard(article)).join('')
-    res.send(pageShell('The NOW\u2122 Times', cards))
+    res.send(pageShell('The NOW\u2122 Times', homePage(content.getAllArticles(), req.get('user-agent'))))
+  })
+
+  app.get('/articles', (_req, res) => {
+    pageHeaders(res)
+    res.send(pageShell('The full edition', articleIndexPage(content.getAllArticles())))
   })
 
   app.get('/double', (_req, res) => {
@@ -213,41 +218,50 @@ function pageShell(title: string, body: string, baseUrl?: string) {
     body { font-family: 'Georgia', 'Times New Roman', serif; background: var(--bg); color: var(--text); line-height: 1.7; padding-top: 64px; }
     a { color: inherit; }
     .container { max-width: 680px; margin: 0 auto; padding: 0 16px; }
-    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: baseline; gap: 10px; }
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .site-brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
     .site-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
     .site-title a { text-decoration: none; }
     .site-subtitle { font-size: 0.7rem; color: var(--text-muted); font-family: system-ui, sans-serif; }
+    .site-nav { font-family: system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .site-nav a { text-decoration: none; border-bottom: 1px solid var(--text); }
+    .kicker { font-family: system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin: 28px 0 10px; }
+    .onboarding { padding-bottom: 8px; border-bottom: 3px double var(--border); }
+    .onboarding h1, .index-title { font-size: 2rem; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .dek { font-size: 1.2rem; color: var(--lead); margin-bottom: 12px; }
+    .onboarding p, .phone p { margin-bottom: 12px; }
+    .hint { font-family: system-ui, sans-serif; font-size: 0.92rem; color: var(--text-secondary); }
+    .steps { list-style: none; margin: 8px 0 12px; }
+    .steps li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 4px 12px; padding: 16px 0; border-top: 1px solid var(--border); }
+    .steps h2, .phone h2, .edition h2 { font-size: 1.25rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .step-no { font-family: system-ui, sans-serif; font-size: 0.78rem; color: var(--text-muted); padding-top: 6px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 12px; }
+    .choice { font-family: system-ui, sans-serif; line-height: 1.3; }
+    .choice-primary { display: inline-block; background: var(--text); color: var(--bg); text-decoration: none; padding: 10px 14px; border-radius: 4px; font-weight: 650; }
+    .choice-secondary { color: var(--text-secondary); font-size: 0.92rem; }
+    .choice-equal { display: inline-block; color: inherit; text-decoration: none; border: 1px solid var(--text); padding: 8px 12px; border-radius: 4px; font-weight: 600; }
+    .choice:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    .choice-flag { display: block; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 650; margin-bottom: 2px; }
+    .phone { margin: 8px 0 20px; }
+    .route-primary { border: 2px solid var(--text); padding: 16px 18px 18px; margin-top: 18px; }
+    .edition { margin-top: 28px; }
+    .edition-link { font-family: system-ui, sans-serif; margin-bottom: 8px; }
+    .index-note { color: var(--text-secondary); margin-bottom: 28px; }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="site-title"><a href="/">The NOW&trade; Times</a></div>
-    <div class="site-subtitle">Paid &micro;icro-parody</div>
+    <div class="site-brand">
+      <div class="site-title"><a href="/">The NOW&trade; Times</a></div>
+      <div class="site-subtitle">Paid &micro;icro-parody</div>
+    </div>
+    <nav class="site-nav"><a href="/articles">The paper</a></nav>
   </header>
   <div class="container">
     ${body}
   </div>
 </body>
 </html>`
-}
-
-function articleCard(article: Omit<Article, 'content'>) {
-  const date = new Date(article.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-  return `
-    <article style="margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px solid var(--border);">
-      <a href="/articles/${escapeHtml(article.slug)}" style="text-decoration: none; display: block;">
-        <div style="width: 100%; height: 180px; border-radius: 6px; overflow: hidden; margin-bottom: 14px;">
-          <img src="${escapeHtml(article.image)}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
-        </div>
-        <h2 style="font-size: 1.6rem; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px;">${escapeHtml(article.title)}</h2>
-        <p style="color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 12px;">${escapeHtml(article.excerpt)}</p>
-        <div style="font-family: system-ui, sans-serif; font-size: 0.8rem; color: var(--text-muted); display: flex; gap: 16px; align-items: center;">
-          <span>${escapeHtml(article.author)}</span>
-          <span>${date}</span>
-          <span style="margin-left: auto; background: var(--badge-bg); padding: 2px 10px; border-radius: 12px; color: var(--badge-text);">${article.price} sats</span>
-        </div>
-      </a>
-    </article>`
 }
 
 function articleBody(article: Article) {
